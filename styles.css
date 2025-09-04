@@ -1,0 +1,139 @@
+/* ---------- Base ---------- */
+:root{
+  --bg:#0b1220;
+  --surface:#0f172a;
+  --card:#111b32;
+  --text:#e5e7eb;
+  --muted:#a1a1aa;
+  --primary:#2563eb;
+  --primary-600:#1d4ed8;
+  --accent:#22d3ee;
+  --ring: rgba(37, 99, 235, .35);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji','Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(34,211,238,.10), transparent 60%),
+    radial-gradient(1000px 500px at 90% 0%, rgba(37,99,235,.12), transparent 60%),
+    linear-gradient(180deg,#0b1220 0%, #0b1220 100%);
+  line-height:1.6;
+}
+
+/* Containers */
+.container{
+  width:min(1100px, 92%);
+  margin-inline:auto;
+}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky; top:0; z-index:10;
+  background:linear-gradient(180deg, rgba(11,18,32,.9), rgba(11,18,32,.6));
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.header-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
+.brand{display:flex; align-items:center; gap:.75rem; text-decoration:none;color:var(--text)}
+.logo{width:36px;height:36px; flex:0 0 auto}
+.brand-name{font-weight:800; letter-spacing:.2px}
+.nav{display:flex; align-items:center; gap:1rem}
+.nav a{color:var(--text); text-decoration:none; font-weight:500; opacity:.9}
+.nav a:hover{opacity:1}
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  border:1px solid rgba(255,255,255,.12);
+  padding:.75rem 1rem; border-radius:12px; text-decoration:none; font-weight:700;
+  transition: all .25s ease; box-shadow: 0 0 0 0 var(--ring);
+}
+.btn:hover{transform: translateY(-1px); box-shadow: 0 8px 24px -8px var(--ring);}
+.btn-primary{background:linear-gradient(180deg,var(--primary),var(--primary-600)); border-color:transparent; color:white}
+.btn-ghost{background:transparent; color:var(--text)}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 40px; border-bottom:1px solid rgba(255,255,255,.06)}
+.hero-inner{display:grid; grid-template-columns: 1.2fr .8fr; gap:2rem; align-items:center}
+.hero h1{font-size: clamp(2rem, 4.2vw, 3.25rem); line-height:1.1; margin:0 0 .75rem; font-weight:800}
+.highlight{background:linear-gradient(90deg, var(--accent), var(--primary)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.subtitle{color:#d1d5db; font-size:1.05rem; margin:0 0 1.25rem}
+.cta-row{display:flex; gap:.75rem; flex-wrap:wrap}
+.helper{color:var(--muted); font-size:.92rem; margin-top:.75rem}
+.hero-art{display:flex; align-items:center; justify-content:center}
+.card-stats{display:grid; grid-template-columns: repeat(3,1fr); gap:12px}
+.stat{
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px; padding:18px; text-align:center
+}
+.kpi{display:block; font-weight:800; font-size:1.4rem}
+.kpi-label{display:block; color:var(--muted); font-size:.9rem}
+
+/* ---------- Benefits ---------- */
+.benefits{padding:56px 0}
+.benefits h2, .timeline h2, .faq h2{font-size:clamp(1.6rem, 3.2vw, 2.1rem); margin:0 0 1rem}
+.grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px; padding:18px
+}
+.card h3{margin:0 0 .35rem; font-size:1.1rem}
+.card p{margin:0; color:#d1d5db}
+
+/* ---------- Timeline ---------- */
+.timeline{padding:12px 0 56px}
+.weeks{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; padding:0; list-style:none; margin:18px 0 0}
+.week{
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px; padding:18px
+}
+.week h3{margin:.35rem 0 .35rem; font-size:1.1rem}
+.week ul{margin:.25rem 0 0 1rem; padding:0}
+.week li{margin:.2rem 0; color:#d1d5db}
+.badge{
+  display:inline-block; font-weight:800; font-size:.75rem; letter-spacing:.3px; color:white;
+  background:linear-gradient(180deg,var(--accent),var(--primary));
+  padding:.3rem .6rem; border-radius:999px; border:1px solid rgba(255,255,255,.18)
+}
+
+/* ---------- CTA ---------- */
+.cta{padding:40px 0}
+.cta-inner{
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  background:linear-gradient(180deg, rgba(37,99,235,.16), rgba(34,211,238,.10));
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:16px; padding:20px
+}
+.cta-text h2{margin:.1rem 0 .35rem}
+.cta-text p{margin:0; color:#d1d5db}
+
+/* ---------- FAQ ---------- */
+.faq{padding:24px 0 64px}
+details{background:transparent; border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:.8rem 1rem; margin:.5rem 0}
+summary{cursor:pointer; font-weight:700}
+details p{margin:.5rem 0 0; color:#d1d5db}
+
+/* ---------- Footer ---------- */
+.site-footer{padding:24px 0; border-top:1px solid rgba(255,255,255,.06)}
+.footer-inner{display:flex; align-items:center; justify-content:space-between; gap:1rem; color:#d1d5db}
+.site-footer a{color:#c7d2fe; text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 930px){
+  .hero-inner{grid-template-columns: 1fr; text-align:left}
+  .card-stats{grid-template-columns: repeat(3, 1fr)}
+}
+@media (max-width: 720px){
+  .grid-3{grid-template-columns:1fr}
+  .weeks{grid-template-columns:1fr}
+  .nav{display:none}
+  .cta-inner{flex-direction:column; align-items:flex-start}
+}
